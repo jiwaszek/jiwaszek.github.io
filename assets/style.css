@@ -340,7 +340,10 @@ footer.wide { padding-top: 24px; padding-bottom: 40px; }
   .timeline .when { padding-top: 0; }
   .project { padding: 20px; border-radius: 16px; }
   .columns { grid-template-columns: 1fr; }
-  /* Screenshots become a swipeable row on small screens */
+  .shots { gap: 16px; }
+}
+@media (max-width: 640px) {
+  /* Screenshots become a swipeable row on phones */
   .shots {
     display: flex;
     overflow-x: auto;
@@ -349,10 +352,11 @@ footer.wide { padding-top: 24px; padding-bottom: 40px; }
     margin-left: -20px;
     margin-right: -20px;
     padding: 4px 20px 20px;
+    scroll-padding: 0 20px;
     scrollbar-width: none;
   }
   .shots::-webkit-scrollbar { display: none; }
-  .shots figure { flex: 0 0 60%; scroll-snap-align: center; }
+  .shots figure { flex: 0 0 min(64%, 240px); scroll-snap-align: start; }
 }
 @media (max-width: 520px) {
   header.site.wide, main.wide, footer.wide { padding-left: 16px; padding-right: 16px; }
